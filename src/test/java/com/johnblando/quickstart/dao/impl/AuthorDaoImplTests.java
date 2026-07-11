@@ -1,4 +1,4 @@
-package com.johnblando.quickstart.dao;
+package com.johnblando.quickstart.dao.impl;
 
 import com.johnblando.quickstart.dao.impl.AuthorDaoImpl;
 import com.johnblando.quickstart.domain.Author;
@@ -9,7 +9,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
@@ -37,5 +39,16 @@ public class AuthorDaoImplTests {
         eq("Abigail Rose"),
         eq(80)
       );
+  }
+
+  @Test
+  public void testThatFindOneGeneratesTheCorrectSql() {
+    underTest.findOne(1L);
+
+    verify(jdbcTemplate).query(
+        eq("SELECT id, name, age FROM authors WHERE id = ? LIMIT 1"),
+        any(RowMapper.class),
+        eq(1L)
+    );
   }
 }
