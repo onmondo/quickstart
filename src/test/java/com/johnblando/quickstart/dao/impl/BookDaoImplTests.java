@@ -1,4 +1,4 @@
-package com.johnblando.quickstart.dao;
+package com.johnblando.quickstart.dao.impl;
 
 import com.johnblando.quickstart.dao.impl.BookDaoImpl;
 import com.johnblando.quickstart.domain.Author;
@@ -9,7 +9,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
@@ -37,6 +39,17 @@ public class BookDaoImplTests {
         eq("978-1-2345-6780-0"),
         eq("The Shadow in the Attic"),
         eq(1l)
+    );
+  }
+
+  @Test
+  public void testThatFindOneBookGeneratesTheCorrectSql() {
+    underTest.find("978-1-2345-6780-0");
+
+    verify(jdbcTemplate).query(
+        eq("SELECT isbn, title, author_id FROM books WHERE isbn = ? LIMIT 1"),
+        any(RowMapper.class),
+        eq("978-1-2345-6780-0")
     );
   }
 }
