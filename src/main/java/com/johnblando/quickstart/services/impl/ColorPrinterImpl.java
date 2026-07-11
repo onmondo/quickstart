@@ -4,7 +4,6 @@ import com.johnblando.quickstart.services.BluePrinter;
 import com.johnblando.quickstart.services.ColorPrinter;
 import com.johnblando.quickstart.services.GreenPrinter;
 import com.johnblando.quickstart.services.RedPrinter;
-//import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 @Service
