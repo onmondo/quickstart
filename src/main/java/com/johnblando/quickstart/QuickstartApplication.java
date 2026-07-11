@@ -39,10 +39,11 @@ public class QuickstartApplication implements CommandLineRunner {
 
 		System.out.println(String.format("I want %s crust pizza, with %s and %s sauce", pizzaConfig.getCrust(), pizzaConfig.getTopping(), pizzaConfig.getSauce()));
 
-		log.info("Datasource: " + dataSource.toString());
-		final JdbcTemplate restTemplate = new JdbcTemplate(dataSource);
-		restTemplate.execute("select 1");
+//		log.info("Datasource: " + dataSource.toString());
+//		final JdbcTemplate restTemplate = new JdbcTemplate(dataSource);
+//		restTemplate.execute("select 1");
 
+		// First pattern to connect to a Database is DAO (Data Access Object) Pattern
 //		var connection = DriverManager.getConnection(JDBC_URL);
 //		var statement = connection.createStatement();
 //		var createTableStatement = "CREATE TABLE TASKS (id SERIAL PRIMARY KEY, name VARCHAR(255))";
